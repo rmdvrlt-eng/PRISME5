@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#07110d" />
+  <title>Prisme — Démo jouable</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app" data-scene="home">
+    <div class="scene-bg" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true"></div>
+
+    <header class="topbar glass">
+      <button class="brand" data-go="home" aria-label="Retour à l'accueil"><span class="sigil">✦</span><span><b>PRISME</b><small>UN LIEU INTÉRIEUR</small></span></button>
+      <div class="world-state"><span id="clock">07:42</span><small id="worldMood">Le monde est calme</small></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Activer ou couper l'ambiance">♪</button>
+    </header>
+
+    <nav class="side-nav glass" aria-label="Navigation principale">
+      <button data-go="home" class="active">⌂ <span>Accueil</span></button>
+      <button data-go="garden">❧ <span>Jardin</span></button>
+      <button data-go="forest">♧ <span>Forêt</span></button>
+      <button data-go="house">⌑ <span>Maison</span></button>
+      <button data-go="temple">⌂ <span>Temple</span></button>
+      <button data-go="companion">◉ <span>Compagnon</span></button>
+    </nav>
+
+    <main>
+      <section id="home" class="scene active" aria-labelledby="homeTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">TON MONDE INTÉRIEUR</p>
+          <h1 id="homeTitle">Bienvenue</h1>
+          <p>Tu n’explores pas un test.<br />Tu cultives un monde.</p>
+          <button class="primary" data-go="garden">Entrer dans le Jardin <span>→</span></button>
+        </div>
+        <button class="avatar avatar-main" data-go="companion" aria-label="Rejoindre le compagnon">
+          <i class="avatar-core"></i><i class="avatar-body"></i><i class="orbit o1"></i><i class="orbit o2"></i>
+        </button>
+        <div class="territories glass">
+          <h2>Tes territoires</h2>
+          <div class="territory-grid">
+            <button data-go="garden" style="--card:url('assets/garden.jpg')"><span>Le Jardin</span><small>Planter et prendre soin</small></button>
+            <button data-go="forest" style="--card:url('assets/forest.jpg')"><span>La Forêt</span><small>Respirer et éclaircir</small></button>
+            <button data-go="river" style="--card:url('assets/river.jpg')"><span>Le Fleuve</span><small>Laisser circuler</small></button>
+            <button data-go="mountain" style="--card:url('assets/mountain.jpg')"><span>Les Sommets</span><small>Prendre de la hauteur</small></button>
+            <button data-go="temple" style="--card:url('assets/temple.jpg')"><span>Le Temple</span><small>Relier et comprendre</small></button>
+            <button data-go="sky" style="--card:url('assets/sky.jpg')"><span>Le Ciel</span><small>Créer et contempler</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="garden" class="scene play-scene" aria-labelledby="gardenTitle">
+        <div class="scene-title glass"><button data-go="home">←</button><div><p>LE JARDIN VIVANT</p><h1 id="gardenTitle">Tes intentions prennent racine</h1></div></div>
+        <div class="garden-world" id="gardenPlots" aria-live="polite"></div>
+        <button id="plantBtn" class="world-hotspot seed-bed"><span>✦</span> Planter une graine</button>
+        <div class="ritual-dock glass">
+          <button data-ritual="water">💧<span>Boire en conscience</span></button>
+          <button data-ritual="breathe">◌<span>Respirer 1 min</span></button>
+          <button data-ritual="gratitude">✧<span>Voir le positif</span></button>
+          <button data-ritual="move">⌁<span>Bouger</span></button>
+        </div>
+      </section>
+
+      <section id="forest" class="scene play-scene" aria-labelledby="forestTitle">
+        <div class="scene-title glass"><button data-go="home">←</button><div><p>LA FORÊT</p><h1 id="forestTitle">Le brouillard se lève par le souffle</h1></div></div>
+        <div id="forestMist" class="forest-mist"></div>
+        <button class="world-hotspot forest-tree" data-action="forest-breathe"><span>♧</span> Respirer près du vieux chêne</button>
+        <button class="world-hotspot forest-cabin" data-action="cabin"><span>⌂</span> Entrer dans la cabane</button>
+        <div class="animal fox" id="forestFox" title="Renard"><i></i><b></b></div>
+        <div class="scene-note glass" id="forestNote">La forêt garde encore un peu de brume.</div>
+      </section>
+
+      <section id="house" class="scene play-scene" aria-labelledby="houseTitle">
+        <div class="scene-title glass"><button data-go="home">←</button><div><p>LA MAISON</p><h1 id="houseTitle">Un refuge que tu façonnes</h1></div></div>
+        <div id="room" class="room"></div>
+        <button id="decorateBtn" class="world-hotspot decorate"><span>✦</span> Aménager</button>
+        <button class="world-hotspot fireplace" data-action="fire">🔥 S’asseoir près du feu</button>
+        <button class="world-hotspot animal-bowl" data-action="feed">◡ Nourrir</button>
+        <div class="animal cat" id="houseCat" title="Compagnon animal"><i></i><b></b></div>
+        <div class="pet-actions glass">
+          <button data-pet="feed">Nourrir</button><button data-pet="brush">Brosser</button><button data-pet="play">Jouer</button>
+          <small id="petState">Confiance 20 %</small>
+        </div>
+      </section>
+
+      <section id="temple" class="scene play-scene" aria-labelledby="templeTitle">
+        <div class="scene-title glass"><button data-go="home">←</button><div><p>LE TEMPLE</p><h1 id="templeTitle">Entre dans le lieu que tu as vu</h1></div></div>
+        <button id="templeDoor" class="world-hotspot temple-door"><span>⌂</span> Ouvrir la grande porte</button>
+        <button class="world-hotspot temple-book" data-action="archive"><span>▤</span> Ouvrir les Archives</button>
+        <button class="world-hotspot telescope" data-action="telescope"><span>⌕</span> Observer le ciel</button>
+        <div class="scene-note glass" id="templeNote">La porte attend ta présence.</div>
+      </section>
+
+      <section id="companion" class="scene companion-scene" aria-labelledby="companionTitle">
+        <div class="scene-title glass"><button data-go="home">←</button><div><p>TON COMPAGNON</p><h1 id="companionTitle">Une présence qui évolue</h1></div></div>
+        <button class="avatar avatar-large" id="companionAvatar" aria-label="Toucher le compagnon">
+          <i class="avatar-core"></i><i class="avatar-body"></i><i class="orbit o1"></i><i class="orbit o2"></i>
+        </button>
+        <div class="companion-panel glass">
+          <p id="companionText">Je peux rester en silence avec toi.</p>
+          <div class="companion-actions">
+            <button data-companion="silence">Rester en silence</button>
+            <button data-companion="breathe">Respirer ensemble</button>
+            <button data-companion="share">Confier une pensée</button>
+            <button data-companion="light">Offrir de la lumière</button>
+          </div>
+          <div class="meter"><span id="companionMeter"></span></div><small id="companionLevel">Lien 10 %</small>
+        </div>
+      </section>
+
+      <section id="placeholder" class="scene play-scene">
+        <div class="scene-title glass"><button data-go="home">←</button><div><p>PRISME</p><h1 id="placeholderTitle">Territoire</h1></div></div>
+        <div class="placeholder-card glass"><p>Cette zone est visible dans la démo et sera approfondie dans la version complète.</p><button data-go="home" class="primary">Revenir au monde</button></div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-card glass">
+        <button id="closeModal" class="close">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+    <div id="toast" class="toast glass" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
